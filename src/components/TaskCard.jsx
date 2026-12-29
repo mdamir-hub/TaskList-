@@ -1,36 +1,71 @@
+
 import styles from "./TaskCard.module.css";
 
 function TaskCard(props) {
- console.log(props)
+
   const statusClass = {
     Completed: styles.completed,
     "In Progress": styles.inProgress,
     Pending: styles.pending
   };
 
+  const formattedDate = new Date(
+    props.task.endDate + "T00:00:00"
+  ).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric"
+  });
+
   return (
-    <div className={`${styles.card} ${statusClass[props.status]}`}>
+    <article className={`${styles.card} ${statusClass[props.task.status]}`}>
 
-      <div className={styles.cardHeader}>
+      <div className={styles.taskHeader}>
 
-        <h2>{props.title}</h2>
+        <h3>{props.task.title}</h3>
 
-        <span className={`${styles.status} ${statusClass[props.status]}`}>
-          {props.status}
-        </span>
+        <div className={styles.actions}>
+
+          <select
+            className={`${styles.status} ${statusClass[props.task.status]}`}
+            value={props.task.status}
+            onChange={(e) =>
+              props.onStatusChange(e.target.value)
+            }
+          >
+
+            <option value="Pending">Pending</option>
+
+            <option value="In Progress">In Progress</option>
+
+            <option value="Completed">Completed</option>
+
+          </select>
+
+          <button
+            className={styles.editButton}
+            onClick={props.onEdit}
+            title="Edit Task"
+          >
+            ✏️
+          </button>
+
+        </div>
 
       </div>
 
       <p className={styles.description}>
-        {props.description}
+        {props.task.description}
       </p>
 
-      <div className={styles.cardFooter}>
+      <div className={styles.taskMeta}>
 
-        <p>End Date: {props.endDate}</p>
+        <span>
+          End Date: {formattedDate}
+        </span>
 
         <button
-          className={styles.deleteBtn}
+          className={styles.deleteButton}
           onClick={props.onDelete}
         >
           Delete
@@ -38,7 +73,7 @@ function TaskCard(props) {
 
       </div>
 
-    </div>
+    </article>
   );
 }
 

@@ -1,46 +1,111 @@
+
 import { useState } from "react";
+
 import Header from "./Header";
+import TaskFormModal from "./TaskFormModal";
 import TaskList from "./TaskList";
 import Footer from "./Footer";
+
 import styles from "./App.module.css";
+
 function App() {
 
   const [tasks, setTasks] = useState([]);
-  // console.log(tasks)
-  // Add Task
-  const addTask = (newTask) => {
-   
-    setTasks((prevTasks) => [
-        
 
+  const [showModal, setShowModal] = useState(false);
+  const [editingTask, setEditingTask] = useState(null);
+
+  // Add Task
+  function addTask(newTask) { 
+   
+    setTasks(prevTasks => [
       ...prevTasks,
       {
         ...newTask,
         id: Date.now()
       }
     ]);
-  };
+
+    setShowModal(false);
+  }
 
   // Delete Task
-  const deleteTask = (id) => {
-    setTasks((prevTasks) =>
-      
-      prevTasks.filter((task) => task.id !== id)
+  function deleteTask(id) {
+    setTasks(prevTasks =>
+      prevTasks.filter(task => task.id !== id)
     );
-  };
+  }
+
+  // Edit Task
+  function editTask(task) {
+    setEditingTask(task);
+    setShowModal(true);
+  }
+
+  // Update Task
+  function updateTask(updatedTask) {
+    setTasks(prevTasks =>
+      prevTasks.map(task =>
+        task.id === editingTask.id
+          ? { ...task, ...updatedTask }
+          : task
+      )
+    );
+
+    setEditingTask(null);
+    setShowModal(false);
+  }
+
+  // Update Status
+  function updateStatus(id, newStatus) {
+    setTasks(prevTasks =>
+      prevTasks.map(task =>
+        task.id === id
+          ? { ...task, status: newStatus }
+          : task
+      )
+    );
+  }
+
+  // Close Modal
+  function closeModal() {
+    setShowModal(false);
+    setEditingTask(null);
+  }
 
   return (
-    <div className={styles.container}>
+    <div className={styles.app}>
 
       <Header />
 
-      <TaskList
-        tasks={tasks}
-        addTask={addTask}
-        deleteTask={deleteTask}
-      />
+      <main className={styles.main}>
+
+        <TaskList
+          tasks={tasks}
+          onAdd={() => {
+            setEditingTask(null);
+            setShowModal(true);
+          }}
+          onDelete={deleteTask}
+          onEdit={editTask}
+          onStatusChange={updateStatus}
+        />
+
+      </main>
 
       <Footer />
+
+      {showModal && (
+        <TaskFormModal
+          task={editingTask}
+          onAdd={addTask}
+          
+          onUpdate={updateTask}
+          onClose={closeModal}
+        
+        />
+      )}
+      
 
     </div>
   );

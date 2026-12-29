@@ -1,42 +1,55 @@
+
 .card {
-  background-color: white;
-  border: 1px solid #d1d5db;
-  border-left: 5px solid #64748b;
-  border-radius: 9px;
-  padding: 20px 24px;
+  background: white;
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid #64748b;
+  border-radius: 6px;
+  padding: 16px 18px;
+   text-align: left; 
 }
 
-.card.completed {
+.completed {
   border-left-color: #16a34a;
 }
 
-.card.inProgress {
+.inProgress {
   border-left-color: #d97706;
 }
 
-.card.pending {
+.pending {
   border-left-color: #64748b;
 }
 
-.cardHeader {
+.taskHeader {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  gap: 10px;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+ 
 }
 
-.cardHeader h2 {
-  color:#0f172a;
-  font-size: 21px;
-  font-weight: 600;
-  margin: 4px 0;
+.taskHeader h3 {
+  font-size: 17px;
+  color: #0f172a;
+  overflow-wrap: anywhere;
+  /* text-align: left; */
+  
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .status {
-  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 6px 9px;
   border-radius: 20px;
-  font-size: 14px;
-  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid transparent;
 }
 
 .status.completed {
@@ -55,35 +68,63 @@
 }
 
 .description {
-  color: #526171;
-  font-size: 18px;
-  margin: 14px 0;
+  font-size: 15px;
+  color: #475569;
+  line-height: 1.5;
+  margin-bottom: 12px; 
+  /* text-align:left ; */
+  
 }
 
-.cardFooter {
-  border-top: 1px solid #eee;
-  padding-top: 12px;
+.taskMeta {
   display: flex;
   justify-content: space-between;
   align-items: center;
-}
-
-.cardFooter p {
+  gap: 12px;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 10px;
+  font-size: 13px;
   color: #64748b;
-  font-size: 16px;
 }
 
-.deleteBtn {
-  background-color: #fff1f2;
-  color: #b91c1c;
-  border: 1px solid #fecdd3;
-  border-radius: 5px;
-  padding: 6px 15px;
-  font-size: 16px;
-  font-weight: bold;
+.editButton {
+  width: 32px;
+  height: 32px;
+  background: white;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
   cursor: pointer;
 }
 
-.deleteBtn:hover {
-  background-color: #fee2e2;
+.editButton:hover {
+  background: #f1f5f9;
+}
+
+.deleteButton {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  border-radius: 4px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.deleteButton:hover {
+  background: #fee2e2;
+}
+
+@media (max-width: 560px) {
+  .card {
+    padding: 14px;
+  }
+
+  .taskHeader {
+    flex-wrap: wrap;
+    
+  }
+
+  .actions {
+    margin-left: auto;
+  }
 }
